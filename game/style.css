@@ -1,0 +1,232 @@
+/* The Lighthouse Keeper's Last Night — night palette, painted-scene focus. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0a0e1e;
+  color: #e9e4d2;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#stage {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  color: #ffe9a3;
+}
+
+#subtitle {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-style: italic;
+  color: #a9b4d4;
+}
+
+/* --- painted scene --- */
+#scene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 3px solid #4a3f2a;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b1030;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+#painting { display: block; width: 100%; height: 100%; }
+
+#mira { transition: transform 0.9s ease-in-out; }
+
+/* --- hotspots --- */
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border: 2px solid rgba(255, 233, 163, 0.9);
+  border-radius: 50%;
+  background: rgba(20, 28, 56, 0.55);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hotspot:hover, .hotspot:focus-visible {
+  background: rgba(255, 211, 77, 0.35);
+  outline: 2px solid #ffd34d;
+  outline-offset: 2px;
+}
+
+.hotspot .pulse {
+  position: absolute;
+  inset: -8px;
+  border: 2px solid rgba(255, 233, 163, 0.7);
+  border-radius: 50%;
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.7); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.hotspot .tag {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(10, 14, 30, 0.85);
+  color: #ffe9a3;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #4a3f2a;
+}
+
+/* --- win overlay --- */
+#win {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 24, 0.72);
+}
+
+#win[hidden] { display: none; }
+
+/* .item sets display:flex, which overrides the UA [hidden]{display:none} rule;
+   the flare slot must stay hidden until the chest is opened. */
+#item-flare[hidden] { display: none; }
+
+#winCard {
+  max-width: 480px;
+  margin: 16px;
+  padding: 24px 28px;
+  text-align: center;
+  background: #141c38;
+  border: 2px solid #ffd34d;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(255, 211, 77, 0.35);
+}
+
+#winCard h2 {
+  margin: 0 0 8px;
+  color: #ffe9a3;
+  font-size: 26px;
+}
+
+#winCard p { margin: 8px 0; line-height: 1.5; }
+
+#again {
+  margin-top: 12px;
+  padding: 10px 22px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  color: #141c38;
+  background: #ffd34d;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#again:hover { background: #ffe9a3; }
+
+/* --- dialogue --- */
+#dialogue {
+  position: relative;
+  margin-top: 14px;
+  padding: 14px 44px 14px 16px;
+  min-height: 64px;
+  background: #141c38;
+  border: 1px solid #4a3f2a;
+  border-left: 5px solid #ffd34d;
+  border-radius: 8px;
+}
+
+#speaker {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffd34d;
+}
+
+#line { margin: 4px 0 0; font-size: 16px; line-height: 1.5; }
+
+#closeLine {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: none;
+  color: #a9b4d4;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#closeLine:hover { color: #ffe9a3; }
+
+/* --- inventory --- */
+#inventory {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #10152a;
+  border: 1px solid #4a3f2a;
+  border-radius: 8px;
+}
+
+#invLabel {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a9b4d4;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  color: #e9e4d2;
+  background: #1c2447;
+  border: 1px solid #6b5c33;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.item:hover, .item:focus-visible { border-color: #ffd34d; outline: none; }
+
+.item.selected {
+  border-color: #ffd34d;
+  background: #3a2f14;
+  box-shadow: 0 0 0 2px rgba(255, 211, 77, 0.4);
+}
+
+.item .glyph { font-size: 20px; }
+
+#hint {
+  margin-left: auto;
+  font-size: 13px;
+  font-style: italic;
+  color: #a9b4d4;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 20px; }
+  #hint { margin-left: 0; }
+  .hotspot .tag { font-size: 10px; }
+}
